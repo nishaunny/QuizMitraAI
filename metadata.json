@@ -1,0 +1,6 @@
+{
+  "name": "QuizMitra AI",
+  "description": "Bharat's voice-first multilingual quiz and learning platform turning every conversation into learning across 10 Indian languages.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

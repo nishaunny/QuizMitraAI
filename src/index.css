@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --surface-canvas: #FAFAF8;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F3F0EA;
+  --ink-primary: #181614;
+  --ink-secondary: #57524C;
+  --ink-muted: #78716A;
+  --border-hairline: #E6E0D6;
+  --accent-saffron: #D95D1E;
+  --accent-saffron-hover: #BF4D14;
+  --accent-saffron-soft: #FFF2EB;
+  --accent-indigo: #1D4ED8;
+  --accent-indigo-soft: #EEF4FF;
+  --accent-emerald: #0F766E;
+  --accent-emerald-soft: #EBF9F6;
+  --card-border-width: 1px;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+}
+
+html.large-font {
+  font-size: 19px;
+}
+
+html.high-contrast {
+  --surface-canvas: #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F4F4F5;
+  --ink-primary: #000000;
+  --ink-secondary: #18181B;
+  --ink-muted: #27272A;
+  --border-hairline: #18181B;
+  --accent-saffron: #B53E08;
+  --accent-saffron-hover: #8C2E04;
+  --accent-saffron-soft: #FFEDD5;
+  --accent-indigo: #1E3A8A;
+  --accent-indigo-soft: #DBEAFE;
+  --accent-emerald: #065F46;
+  --accent-emerald-soft: #D1FAE5;
+  --card-border-width: 2px;
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--surface-card);
+  border: var(--card-border-width) solid var(--border-hairline);
+}
+
+.surface-subtle {
+  background-color: var(--surface-subtle);
+}
+
+@keyframes voiceRipple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.voice-ripple {
+  animation: voiceRipple 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.voice-ripple-delayed {
+  animation: voiceRipple 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-ripple,
+  .voice-ripple-delayed {
+    animation: none;
+    opacity: 0.25;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Safe area padding for mobile thumb bars */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
