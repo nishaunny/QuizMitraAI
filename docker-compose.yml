@@ -1,0 +1,23 @@
+services:
+  quizmitra:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quizmitra-ai
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      APP_URL: "${APP_URL:-http://localhost:3000}"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
