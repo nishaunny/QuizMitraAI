@@ -43,3 +43,6 @@ North Star Metric
 The ultimate measure of success is the number of learners who can successfully discover, understand, practice, and improve their knowledge without typing a single word.
 
 If a student in Kerala can prepare for exams in Malayalam, a farmer in Maharashtra can learn about crop management in Marathi, or an elderly citizen in Tamil Nadu can understand healthcare information through conversation, then QuizMitra AI has achieved its mission: making personalized learning accessible to every Indian voice, regardless of language, literacy level, or digital skills.
+
+Added docker-compose.yml, a multi-stage Dockerfile, and .dockerignore to containerize QuizMitra AI for production.
+To run it locally with Docker, place your GEMINI_API_KEY in a .env file (or export it in your shell) and run docker compose up --build — the app and /api/health endpoint will be available on port 3000.
